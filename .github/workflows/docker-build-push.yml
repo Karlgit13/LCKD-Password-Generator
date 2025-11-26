@@ -1,0 +1,33 @@
+name: My workflow
+
+on:
+    push:
+        tags:
+            - 'v*'
+        branches: [main]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Say hi
+            run: echo "Hello, from GitHub Actions!"
+
+            - name: Use Node.js
+            uses: actions/setup-node@v4
+            with:
+                node-version: '20'
+
+            -name: Use Node.js
+            uses: actions/setup-node@v4
+            with:
+                node-version: '20'
+
+            -name: Build react app
+            run: pnpm run build
+
+
